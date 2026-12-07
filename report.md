@@ -39,7 +39,7 @@
 
 ### Проверка 2: отказ одной ВМ
 
-Сервис на `vm-1` остановлен (`sudo systemctl stop hello`). Health check пометил её как `UNHEALTHY`, все новые запросы обслуживает `vm-2`.
+Сервис на `vm-1` (`10.10.0.33`) остановлен (`sudo systemctl stop hello`). Health check пометил её как `UNHEALTHY`, все новые запросы обслуживает `vm-2` (`10.10.0.27`).
 
 ![vm-1 UNHEALTHY](screenshots/07-unhealthy.jpg)
 ![Ответы только от vm-2](screenshots/08-curl-one-vm.jpg)
