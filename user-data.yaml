@@ -1,0 +1,18 @@
+#cloud-config
+write_files:
+  - path: /etc/systemd/system/hello.service
+    content: |
+      [Unit]
+      Description=Hello HTTP
+      After=network.target
+      [Service]
+      WorkingDirectory=/var/www/hello
+      ExecStart=/usr/bin/python3 -m http.server 80
+      Restart=always
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - mkdir -p /var/www/hello
+  - echo "Hello from $(hostname)" > /var/www/hello/index.html
+  - systemctl daemon-reload
+  - systemctl enable --now hello.service
