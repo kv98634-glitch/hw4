@@ -9,7 +9,7 @@
 
 ## 4 балла: регистрация в облаке
 
-![Консоль Yandex Cloud](screenshots/01-console.png)
+![Консоль Yandex Cloud](screenshots/01-console)
 
 ## 6 баллов: ВМ и сеть
 
@@ -17,10 +17,10 @@
 - Подсеть: `hw4_subnet`, диапазон `10.10.0.0/24`, зона `ru-central1-d`
 - ВМ `hw4-vm`: внутренний IP `10.10.0.24`, внешний IP `81.26.184.158`
 
-![Сеть](screenshots/02-network.png)
-![Подсеть](screenshots/03-subnet.png)
-![ВМ и привязка к подсети](screenshots/04-vm-subnet.png)
-![SSH, hostname и ip -brief address](screenshots/05-ssh-hostname-ip.png)
+![Сеть](screenshots/02-network)
+![Подсеть](screenshots/03-subnet)
+![ВМ и привязка к подсети](screenshots/04-vm-subnet)
+![SSH, hostname и ip -brief address](screenshots/05-ssh-hostname-ip)
 
 ## 8 баллов: ВМ за балансировщиком
 
@@ -35,30 +35,30 @@
 
 ### Проверка 1: запросы на балансировщик отвечают обе ВМ
 
-![Ответы от vm-1 и vm-2](screenshots/06-curl-both-vms.png)
+![Ответы от vm-1 и vm-2](screenshots/06-curl-both-vms)
 
 ### Проверка 2: отказ одной ВМ
 
 Сервис на `vm-1` остановлен (`sudo systemctl stop hello`). Health check пометил её как `UNHEALTHY`, все новые запросы обслуживает `vm-2`.
 
-![vm-1 UNHEALTHY](screenshots/07-unhealthy.png)
-![Ответы только от vm-2](screenshots/08-curl-one-vm.png)
+![vm-1 UNHEALTHY](screenshots/07-unhealthy)
+![Ответы только от vm-2](screenshots/08-curl-one-vm)
 
 ### Проверка 3: прямой доступ в обход балансировщика закрыт
 
 У `vm-1` и `vm-2` нет публичных IP:
 
-![vm-1 без публичного IP](screenshots/09-no-public-ip-vm1.png)
-![vm-2 без публичного IP](screenshots/10-no-public-ip-vm2.png)
+![vm-1 без публичного IP](screenshots/09-no-public-ip-vm1)
+![vm-2 без публичного IP](screenshots/10-no-public-ip-vm2)
 
 Сетевые правила: порт 80 у ВМ открыт только для `sg-alb`.
 
-![Правила sg-app](screenshots/11-sg-app.png)
-![Правила sg-alb](screenshots/12-sg-alb.png)
+![Правила sg-app](screenshots/11-sg-app)
+![Правила sg-alb](screenshots/12-sg-alb)
 
 Попытка подключиться к `10.10.0.27:80` с другой ВМ сети (`hw4-vm`) завершается таймаутом:
 
-![Таймаут при прямом доступе](screenshots/13-timeout-direct.png)
+![Таймаут при прямом доступе](screenshots/13-timeout-direct)
 
 ## Файлы
 
