@@ -30,8 +30,7 @@
 - две ВМ `vm-1` (`10.10.0.33`) и `vm-2` (`10.10.0.27`) в подсети `hw4_subnet`, без публичных IP;
 - HTTP-сервис на порту 80 на Python (`python3 -m http.server`), запускается через cloud-init (`user-data.yaml`), ответ содержит имя ВМ: `Hello from vm-1` и `Hello from vm-2`;
 - внешний Application Load Balancer `hw4-alb` (публичный IP `51.250.83.169`, HTTP, порт 80), целевая группа `hw4-tg`, группа бэкендов `hw4-bg`, роутер `hw4-router`;
-- health checks: HTTP, путь `/`, порт 80, интервал 2 с, таймаут 2<img width="1280" height="717" alt="image" src="https://github.com/user-attachments/assets/1451e944-e2c7-4de6-9ce0-5d085d5ff690" />
- с;
+- health checks: HTTP, путь `/`, порт 80, интервал 2 с, таймаут 2 с;
 - группы безопасности: `sg-alb` (вход TCP 80 из интернета), `sg-app` (вход TCP 80 только от `sg-alb`, TCP 22 только от default-группы).
 
 ### Проверка 1: запросы на балансировщик отвечают обе ВМ
